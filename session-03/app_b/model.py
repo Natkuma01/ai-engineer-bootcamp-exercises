@@ -50,6 +50,7 @@ def ask_model(client, settings, history):
             "tokens_in": response.usage.prompt_tokens,
             "tokens_out": response.usage.completion_tokens,
         }
-    except Exception:
-        # Something went wrong with the request; let the chat keep going.
+    except Exception as error:
+        # Show what went wrong, then let the chat keep going.
+        print(f"\nError ({type(error).__name__}): {error}")
         return None
