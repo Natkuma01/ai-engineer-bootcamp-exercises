@@ -7,11 +7,11 @@ from openai import OpenAI
 
 
 def create_client():
-    """Connect to OpenRouter using the key saved in .env."""
+    """Connect to Groq using the key saved in .env."""
     load_dotenv()
     return OpenAI(
-        base_url="https://openrouter.ai/api/v1",
-        api_key=os.environ["OPENROUTER_API_KEY"],
+        base_url="https://api.groq.com/openai/v1",
+        api_key=os.environ["GROQ_API_KEY"],
     )
 
 
@@ -46,6 +46,7 @@ def ask_model(client, settings, history):
             messages=messages,
             max_tokens=settings["model"].get("max_tokens", 200),
             temperature=settings["model"].get("temperature", 0.7),
+            reasoning_effort="low",
         )
         return {
             "reply": response.choices[0].message.content,
