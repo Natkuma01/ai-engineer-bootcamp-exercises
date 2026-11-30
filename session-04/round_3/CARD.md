@@ -19,10 +19,31 @@ python session-04/round_3/deploy_check.py
 ## My notes
 
 - The error type and message on the clean machine:
+    👉 `ModuleNotFoundError: No module named 'tabulate'`
 - Why the app works in my Codespace:
+    🩺 Because the app is not on the deploy host so right now it only can run in local Codespace
 - What I changed, and in which file:
+ 💾 in `usage_table.py` the system cannot find the `tabulate` module; maybe the requirements.txt is not freeze, or the package is not installed
 - The two environments in this round are:
+    1️⃣ the uausal Python on local machine = Codespace
+    2️⃣ built by `deploy_check.py` = deploy host
 - Did the assistant finish the job, or send me to check something?
+Tell me to run the CLI below to check something:
+```
+which python
+python -m pip show tabulate
+```
+Then tell me t run this to install the package
+`python -m pip install tabulate `
+
+Open the file `requirements.txt` and type in `tabulate`
+
+Then run 
+`python session-04/round_3/deploy_check.py`
+
+and it pass ✅
+
+
 
 ## Hints
 

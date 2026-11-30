@@ -4,10 +4,10 @@
     "system_prompt": "You are Skipper, a cheerful trivia host. Keep your answers short: two or three sentences."
   },
   "model": {
-    "name": "google/gemma-4-26b-a4b-it:floor",
+    "name": "openai/gpt-oss-20b",
     "max_reply_tokens": 300
   },
   "limits": {
-    "max_messages": 20
+    "max_messages": 10
   }
 }

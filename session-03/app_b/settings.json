@@ -16,7 +16,7 @@
     "temperature": 0.7
   },
   "history": {
-    "max_turns": 6
+    "max_turns": 3
   },
   "storage": {
     "folder": "sessions"

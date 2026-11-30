@@ -28,11 +28,30 @@ python session-04/round_4/check.py
 ## My notes
 
 - In part 1, what did I paste, and what did the assistant ask me for?
+    🙋‍♀️ [I asked Claude]
+>     Find what is the root cause for repeatedly reply "Something went wrong" 
+>     after the 3rd questions. Do not open the practice_api.py file
 - The log line that named the cause (copy it here):
+    🤖 display : 
+   `PracticeAPIError: Error code: 429 - Rate limit exceeded: 2 requests per 4 seconds. Try again in 4 seconds.`
 - The status code in it, and what it means:
+    ⌨️ **Code 429** - user need to slow down, there are too many requests; rate limit
 - What I changed to fix it:
+    🧠 I'm thinking to apply either one of the following:
+>         1️⃣ Increase the rate limit 
+    
+    
+    
+    
+>         2️⃣ Provide a better error message that can tell the 
+>         user what is the cause of the error
 - One thing that must never appear in a log line:
+    ⛔️ Never put API keys or other secrets in log line
 - Did the assistant finish the job, or send me to check something?
+🤖 Suggestion:
+![Screenshot 2026-11-29 at 6.46.17 PM](https://hackmd.io/_uploads/rJYIFN51mg.png)
+The assistant add the 💤 `time.sleep(2.5)` The system ONLY allows 2 requests every 4 seconds. Now with the "pause", the system no longer act werid
+The assistant completed the job and it pass ✅
 
 ## Hints
 

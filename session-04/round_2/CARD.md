@@ -19,10 +19,16 @@ python session-04/round_2/check.py
 ## My notes
 
 - What kind of problem is this, going by the last line of the error?
+    👉 AuthenticationError
 - What did my assistant tell me to do? Did that fix it?
+    🤖 The cause is having 2 .env file. The way to fix it is remove the extra .env file in `round_2` folder
 - What was really wrong, in one sentence:
+    ⛔️ Because of 2 .env file, the system is confused to use which authentication to log in
 - The command that showed me:
+`from None
+openai.AuthenticationError: Error code: 401 - User not found.`
 - Did the assistant finish the job, or send me to check something?
+    The issue is fixed
 
 ## Hints
 

@@ -22,12 +22,17 @@ python session-04/round_1/check.py
 ## My notes
 
 - The error type (the first word of the last line):
+    👉 ValueError
 - The message (the rest of the last line):
+`ValueError: unconverted data remains: :30`
 - The last line of the trace that is in my own file (file name and line number):
-- The assistant's diagnosis, in one sentence:
+💾 In *study_report.py*, line 23, in minutes_studied
+- The assistant's diagnosis, in one sentence: 
+🩻 The error happens because of converting a string to a datetime object, the string has something extra, looks like is the "seconds" 
 - Which words in the error message does that diagnosis explain?
+`raise ValueError("unconverted data remains: %s" %`
 - Did the assistant finish the job, or send me to check something?
-
+The assistant finsih the job.
 ## Hints
 
 Try for three minutes before you open one.

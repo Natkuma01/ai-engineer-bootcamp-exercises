@@ -5,12 +5,12 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# Read the key from the .env file, then connect to OpenRouter with it.
+# Read the key from the .env file, then connect to Groq with it.
 # The key never appears in this file.
 load_dotenv()
 client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ["OPENROUTER_API_KEY"],
+    base_url="https://api.groq.com/openai/v1",
+    api_key=os.environ["GROQ_API_KEY"],
 )
 
 
@@ -23,5 +23,6 @@ def get_reply(settings, messages):
         model=settings["model"]["name"],
         messages=[system_message] + messages,
         max_tokens=settings["model"]["max_reply_tokens"],
+        reasoning_effort="low",
     )
     return response.choices[0].message.content or "(The model sent back an empty reply.)"
