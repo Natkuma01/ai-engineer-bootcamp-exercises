@@ -22,7 +22,7 @@ from sentence_transformers import SentenceTransformer
 # The embedding model. It runs on your own computer, with no API key.
 MODEL_NAME = "Qwen/Qwen3-Embedding-0.6B"
 
-QUESTION = "How long are photos of illegally parked cars kept?"
+QUESTION = "Can a meeting happen if only a few councilors show up?"
 
 # Ten sentences taken from the Somerville city council documents.
 # Sentences 7 and 10 are shortened; the rest are word for word.
