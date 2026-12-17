@@ -1,0 +1,32 @@
+[
+  {
+    "name": "A",
+    "should_pass": true,
+    "why": "It is a JSON object with all three parts, and its source is one of the passages given.",
+    "reply": "{\"answer\": \"You have 21 days from the date on the ticket to appeal.\", \"sources\": [\"parking-permit-regulations.pdf#3\"], \"covered\": true}"
+  },
+  {
+    "name": "B",
+    "should_pass": true,
+    "why": "The JSON is good. The model wrapped it in lines of three backticks, which read_reply should remove before reading it.",
+    "reply": "```json\n{\n  \"answer\": \"An appeal must be filed within 21 days of the date on the ticket. It can be filed online, by mail, or in person.\",\n  \"sources\": [\"parking-permit-regulations.pdf#3\"],\n  \"covered\": true\n}\n```"
+  },
+  {
+    "name": "C",
+    "should_pass": false,
+    "why": "It is a paragraph, not JSON. The answer in it is right, but code can't pull the sources out of a paragraph.",
+    "reply": "According to Section 9.1 of the parking regulations, you have 21 days from the date on the ticket to file an appeal. You can do this online, by mail, or in person at the Parking Department."
+  },
+  {
+    "name": "D",
+    "should_pass": false,
+    "why": "The sources part is missing, and covered is the text \"yes\" where it should be true or false.",
+    "reply": "{\"answer\": \"You have 21 days from the date on the ticket to appeal.\", \"covered\": \"yes\"}"
+  },
+  {
+    "name": "E",
+    "should_pass": false,
+    "why": "It names parking-permit-regulations.pdf#7 as a source. That page was not one of the passages given, so the model made the source up.",
+    "reply": "{\"answer\": \"You have 21 days from the date on the ticket to appeal.\", \"sources\": [\"parking-permit-regulations.pdf#7\"], \"covered\": true}"
+  }
+]
